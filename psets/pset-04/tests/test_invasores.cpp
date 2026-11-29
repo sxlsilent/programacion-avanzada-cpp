@@ -119,7 +119,13 @@ TEST(EnemigoFantasma, ComportamientoPropio) {
 
     EXPECT_TRUE(fantasma.debeDisparar(30));
     EXPECT_EQ(fantasma.puntos(), 50);
+
+    EnemigoFantasma borde(Vector2D(59, 2));
+    borde.mover(4);
+
+    EXPECT_EQ(borde.getPosicion(), Vector2D(59, 3));
 }
+
 
 TEST(Nivel, TresExcepciones) {
     try {
