@@ -6,11 +6,16 @@ Los enemigos se guardan en un `std::vector<std::unique_ptr<Enemigo>>`.
 Esto permite guardar distintos tipos de enemigos en el mismo contenedor y
 recorrerlos mediante polimorfismo.
 
+Los proyectiles se guardan en un `std::vector<ProyectilActivo>`.
+Cada `ProyectilActivo` contiene un `std::unique_ptr<Entidad>` y un indicador
+que dice si pertenece al jugador.
+
 Los objetos destruidos se eliminan usando `std::remove_if` seguido de
 `erase`, evitando utilizar iteradores que quedaron invalidados.
 
-La alternativa era guardar los enemigos directamente como objetos, pero se
-perdería el comportamiento polimórfico de las clases derivadas.
+La alternativa era guardar enemigos y proyectiles directamente como objetos
+concretos, pero eso dificultaría trabajar a través de las clases base y
+perdería el comportamiento polimórfico.
 
 ## 2. ColaDeComandos
 
