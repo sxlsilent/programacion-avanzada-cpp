@@ -17,9 +17,8 @@ public:
 
 class Entidad : public Dibujable, public Colisionable {
 public:
-    Entidad(Vector2D posicionInicial, int vidasIniciales) {
-        posicion = posicionInicial;
-        vidas = vidasIniciales;
+    Entidad(Vector2D posicionInicial, int vidasIniciales)
+        : posicion(posicionInicial), vidas(vidasIniciales) {
     }
 
     virtual ~Entidad() = default;
@@ -41,6 +40,8 @@ public:
     bool destruida() const {
         return vidas <= 0;
     }
+
+    virtual void actualizar(int cuadro) = 0;
 
 protected:
     Vector2D posicion;

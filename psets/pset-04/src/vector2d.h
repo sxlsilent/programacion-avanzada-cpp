@@ -1,17 +1,11 @@
 #pragma once
 
-#include <iostream>
+#include <ostream>
 
 class Vector2D {
 public:
-    Vector2D() {
-        x = 0;
-        y = 0;
-    }
-
-    Vector2D(int x0, int y0) {
-        x = x0;
-        y = y0;
+    Vector2D(int xInicial = 0, int yInicial = 0)
+        : x(xInicial), y(yInicial) {
     }
 
     Vector2D operator+(const Vector2D& otro) const {

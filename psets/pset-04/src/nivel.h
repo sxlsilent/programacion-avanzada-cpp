@@ -5,6 +5,8 @@
 #include <utility>
 #include <vector>
 
+#include "enemigos.h"
+
 class Nivel {
 public:
     Nivel(std::vector<std::string> filasIniciales) {
@@ -20,10 +22,7 @@ public:
             for (char caracter : fila) {
                 if (caracter != ' ' &&
                     caracter != '#' &&
-                    caracter != 'W' &&
-                    caracter != 'M' &&
-                    caracter != 'N' &&
-                    caracter != 'X') {
+                    !esCaracterDeEnemigo(caracter)) {
                     throw std::invalid_argument("caracter desconocido en el nivel");
                 }
             }
@@ -35,8 +34,8 @@ public:
     Nivel(const Nivel&) = delete;
     Nivel& operator=(const Nivel&) = delete;
 
-    Nivel(Nivel&& otro) noexcept = default;
-    Nivel& operator=(Nivel&& otro) noexcept = default;
+    Nivel(Nivel&&) noexcept = default;
+    Nivel& operator=(Nivel&&) noexcept = default;
 
     const std::vector<std::string>& getFilas() const {
         return filas;
@@ -44,4 +43,4 @@ public:
 
 private:
     std::vector<std::string> filas;
-};
+}; 
